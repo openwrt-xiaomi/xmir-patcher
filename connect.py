@@ -60,6 +60,7 @@ if True:
         'connect6',  # arn_switch/start_binding
         'connect5',  # smartcontroller
         'connect7',  # get_icon
+        'connect9',  # device_security/local_access/set_global_enable
     ]
     for mod_name in exp_modules:
         try:
