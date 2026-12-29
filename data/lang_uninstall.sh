@@ -42,6 +42,17 @@ rm -f $INST_FLAG_FN
 rm -f $SYNCOBJECT1
 rm -f $SYNCOBJECT2
 
+# Also un-register languages from uci and remove extra .lmo files left in
+# the real i18n directory - without this, a language stays stuck in the
+# selector even after "uninstall" (uci get luci.languages.* still has it).
+uci delete luci.languages.ru 2>/dev/null
+uci delete luci.languages.en 2>/dev/null
+uci delete luci.languages.pt_br 2>/dev/null
+uci commit luci
+rm -f /usr/lib/lua/luci/i18n/base.en.lmo
+rm -f /usr/lib/lua/luci/i18n/base.ru.lmo
+rm -f /usr/lib/lua/luci/i18n/base.pt-br.lmo
+
 luci-reload
 rm -f /tmp/luci-indexcache
 luci-reload
